@@ -19,8 +19,8 @@ Reads the newest `## [Mac X.Y.Z]` heading in CHANGELOG.md and checks site-src/, 
    characters or fewer. frontend/src/whatsNewSheet.ts checks the same limits in the app.
 7. site-src/media-versions.json names, for every home page clip and the reel, the CHANGELOG version it was last
    recorded on. A clip fails once it's on an older minor version than the newest release, or more than 3 patch
-   releases behind it on the same minor (the reel is exempt: it's a standing "Watch it work" piece, not tied to
-   a feature).
+   releases behind it on the same minor (the reel and cuts of it, named "reel-…", are exempt: they're a standing
+   "Watch it work" piece, not tied to a feature).
 8. Every one-click deploy and app-store listing runs the release's image: docker/render.Dockerfile (Render and both
    Railway templates), and the CasaOS, Umbrel and Coolify listings in deploy/ (scripts/deploy_pins.py; fix with
    `python3 scripts/deploy_pins.py bump X.Y.Z` once kwnt-linux.yml has pushed ghcr.io/alexsergivan/kwnt:X.Y.Z).
@@ -184,7 +184,8 @@ def whatsnew_gaps(version, root=ROOT):
 def media_freshness_gaps(version, root=ROOT):
     """Every home page clip in site-src/media-versions.json that's gone stale against the newest release
     `version`: on an older minor, or more than 3 patch releases behind on the same minor. The "reel" entry
-    (the "Watch it work" clip) is never checked: it isn't tied to a release."""
+    (the "Watch it work" clip) and its cuts ("reel-…", such as the hero's reel-team) are never checked: they aren't
+    tied to a release."""
     rel = "site-src/media-versions.json"
     path = root / rel
     if not path.exists():
@@ -199,7 +200,7 @@ def media_freshness_gaps(version, root=ROOT):
     newest = tuple(int(x) for x in version.split("."))
     out = []
     for name, v in sorted(versions.items()):
-        if name == "reel":
+        if name == "reel" or name.startswith("reel-"):
             continue
         if not isinstance(v, str) or not re.fullmatch(r"\d+\.\d+\.\d+", v):
             out.append(f"{rel}: {name} is {v!r}, should be a \"X.Y.Z\" version")
