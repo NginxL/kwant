@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - Settings › All spaces › Appearance: Theme, Text size (90, 100 or 115%), Reduce motion, Blur, Shine and Show more detail, saved on this device. kwant's dark look moves to the new Lantern colours, and a light theme is on its way (try it with ?theme=light) (#1586)
 
+### Changed
+- A calmer look: five text sizes, one button style (primary, quiet or danger), sentence-case labels and status colours that mean the same thing everywhere. Light theme is now on: pick it, or let System follow your computer, in Settings › All spaces › Appearance. A bot that needs you says it once, in words, instead of a ✋ count
+
 ## [Mac 0.10.10] - 2026-12-05
 
 kwant 0.10.10: the message box's steps chip for two-path Frameworks and the Dev desk's Map tab working again with one repo.
